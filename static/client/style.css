@@ -1,0 +1,300 @@
+:root {
+    --navy: #0d1b2a;
+    --navy-dark: #091423;
+    --gold: #c8a15a;
+    --text-light: #f1f1f1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                url('cc.png') center/cover no-repeat;
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.page-title {
+    margin-top: 20px;
+    font-size: 32px;
+    color: var(--gold);
+}
+
+.form-container {
+    background-color: var(--navy-dark);
+    padding: 40px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 12px 10px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #555;
+    color: var(--text-light);
+    font-size: 16px;
+}
+
+.input-group label {
+    position: absolute;
+    left: 10px;
+    top: 12px;
+    color: #aaa;
+    font-size: 16px;
+    pointer-events: none;
+    transition: 0.3s ease all;
+}
+
+.input-group input:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label,
+.input-group select:valid ~ label,
+.input-group select:focus ~ label {
+    top: -10px;
+    font-size: 12px;
+    color: var(--gold);
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    border-bottom: 2px solid var(--gold);
+    outline: none;
+}
+
+.gender-options label {
+    margin-right: 15px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.input-group select option {
+    background: var(--navy);
+    color: var(--text-light);
+}
+
+button {
+    background-color: var(--gold);
+    color: var(--navy);
+    padding: 12px;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+    border-radius: 4px;
+}
+
+button:hover {
+    background-color: #b88a43;
+}
+
+.password-group {
+    position: relative;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 14px;
+    cursor: pointer;
+    color: #aaa;
+    font-size: 18px;
+    transition: color 0.3s;
+}
+
+.toggle-password:hover {
+    color: var(--gold);
+}
+
+.signup-link {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.signup-link a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+.signup-link a:hover {
+    text-decoration: underline;
+}
+:root {
+  --navy: #0d1b2a;
+  --navy-dark: #091423;
+  --gold: #f1a661;
+  --text-light: #f1f1f1;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-light);
+  background: var(--navy);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+}
+
+.page-title {
+  margin-top: 30px;
+  font-size: 32px;
+  color: var(--gold);
+}
+
+.form-container {
+  background: var(--navy-dark);
+  padding: 40px 30px;
+  border-radius: 8px;
+  margin-top: 20px;
+  width: 90%;
+  max-width: 450px;
+  border-top: 5px solid var(--gold);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 10px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid #555;
+  color: var(--text-light);
+  font-size: 16px;
+}
+
+.input-group label {
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  color: #aaa;
+  font-size: 16px;
+  pointer-events: none;
+  transition: 0.3s ease all;
+}
+
+.input-group input:focus ~ label,
+.input-group input:not(:placeholder-shown):valid ~ label {
+  top: -10px;
+  font-size: 12px;
+  color: var(--gold);
+}
+
+.input-group input:focus {
+  border-bottom: 2px solid var(--gold);
+  outline: none;
+}
+
+.password-group {
+  position: relative;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 14px;
+  cursor: pointer;
+  color: #aaa;
+  font-size: 18px;
+  transition: color 0.3s;
+}
+
+.toggle-password:hover {
+  color: var(--gold);
+}
+
+button {
+  background-color: var(--gold);
+  color: var(--navy);
+  padding: 12px;
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 10px;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background-color: #e2944e;
+}
+
+.signup-link {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.signup-link a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.signup-link a:hover {
+  text-decoration: underline;
+}
+
+.profile-upload {
+    position: relative;
+    width: 130px;
+    margin: 0 auto 20px;
+    text-align: center;
+}
+
+.profile-upload img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 3px solid #0055aa;
+    object-fit: cover;
+    box-shadow: 0 0 10px gold;
+}
+
+.upload-icon {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background: gold;
+    color: #0055aa;
+    border-radius: 50%;
+    padding: 6px;
+    cursor: pointer;
+    border: 2px solid #fff;
+}
+
+.upload-icon i {
+    font-size: 14px;
+}
+

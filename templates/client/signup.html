@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign up Page</title>
+    <link rel="stylesheet" type="text/css" href="/static/client/style.css">
+    <!-- Font Awesome for eye icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <h1 class="page-title">Signup Page</h1>
+    <div class="form-container">
+       <form action="{{ url_for('signup') }}" method="post">
+
+            <div class="input-group">
+                <input type="text" name="f_name" required placeholder=" ">
+                <label>First Name</label>
+            </div>
+            <div class="input-group">
+                <input type="text" name="m_name" required placeholder=" ">
+                <label>Middle Name</label>
+            </div>
+            <div class="input-group">
+                <input type="text" name="l_name" required placeholder=" ">
+                <label>Last Name</label>
+            </div>
+            <div class="input-group">
+                <input type="email" name="email" required placeholder=" ">
+                <label>Email</label>
+            </div>
+
+            <div class="input-group"class="group-title">Gender</div>
+            <div class="gender-options"class="input-group">
+                <label><input type="radio" name="gender" value="Male" required> Male</label>
+                <label><input type="radio" name="gender" value="Female" required> Female</label>
+                <label><input type="radio" name="gender" value="Other" required> Other</label>
+            </div>&nbsp;
+
+            <div class="input-group">
+                <input type="number" name="age" required placeholder=" ">
+                <label>Age</label>
+            </div>
+            <div class="input-group">
+                <input type="text" name="occupation" required placeholder=" ">
+                <label>Occupation</label>
+            </div>
+            <div class="input-group">
+                <input type="text" name="address" required placeholder=" ">
+                <label>Address</label>
+            </div>
+            <div class="input-group">
+                <input type="text" name="city" required placeholder=" ">
+                <label>City</label>
+            </div>
+
+            <div class="input-group">
+    <select name="state" required>
+        <option value="" disabled selected hidden></option>
+        <option value="Gujarat">Gujarat</option>
+        <option value="Maharashtra">Maharashtra</option>
+        <option value="Rajasthan">Rajasthan</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Karnataka">Karnataka</option>
+    </select>
+    <label>State</label>
+</div>
+
+           
+
+            <div class="input-group">
+                <input type="tel" name="phone" required placeholder=" ">
+                <label>Phone Number</label>
+            </div>
+
+            <div class="input-group password-group">
+                <input type="password" name="password" id="password" required placeholder=" ">
+                <label>Password</label>
+                <i class="fa-solid fa-eye toggle-password" onclick="togglePassword('password', this)"></i>
+            </div>
+
+            <div class="input-group password-group">
+                <input type="password" name="confirm_password" id="confirm_password" required placeholder=" ">
+                <label>Confirm Password</label>
+                <i class="fa-solid fa-eye toggle-password" onclick="togglePassword('confirm_password', this)"></i>
+            </div>
+             
+            <button type="submit">Register</button>
+            {% if msg %}
+                <p style="color: red;">{{ msg }}</p>
+            {% endif %}
+
+        </form>
+    </div>
+
+    <script>
+    function togglePassword(fieldId, iconElement) {
+        const field = document.getElementById(fieldId);
+        if (field.type === "password") {
+            field.type = "text";
+            iconElement.classList.remove("fa-eye");
+            iconElement.classList.add("fa-eye-slash");
+        } else {
+            field.type = "password";
+            iconElement.classList.remove("fa-eye-slash");
+            iconElement.classList.add("fa-eye");
+        }
+    }
+    
+function loadFile(event) {
+    const preview = document.getElementById('preview');
+    preview.src = URL.createObjectURL(event.target.files[0]);
+    preview.onload = () => URL.revokeObjectURL(preview.src); // Free memory
+}
+</script>
+
+    </script>
+</body>
+</html>

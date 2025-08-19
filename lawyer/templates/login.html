@@ -1,19 +1,21 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Client Login Page</title>
-    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='client/style.css') }}">
+    <title>Lawyer Login Page</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('client.static', filename='client/style.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('lawyer.static', filename='style.css') }}">
+
 </head>
 <body>
-    <h1 class="page-title">Client Login Page</h1>
-    <div class="form-container">
-
+   <div class="form-container">
+ <h1 class="page-title">Lawyer Login Page</h1>
+    
         {% if msg %}
             <p style="color: red;">{{ msg }}</p>
         {% endif %}
 
-      <form method="POST" action="{{ url_for('login') }}">
+      <form method="POST" action="{{ url_for('lawyer.login') }}">
      <div class="input-group">
                 <input type="email" name="email" required placeholder=" ">
                 <label>Email</label>
@@ -25,7 +27,7 @@
             </div>
             <button type="submit">Login</button>
         </form>
-        <p class="signup-link">Not registered? <a href="{{ url_for('signup') }}">Sign up here</a></p>
+        <p class="signup-link">Not registered? <a href="{{ url_for('lawyer.signup') }}">Sign up here</a></p>
     </div>
 
     <script>

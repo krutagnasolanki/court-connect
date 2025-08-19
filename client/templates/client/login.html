@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Client Login Page</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('client.static', filename='client/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <h1 class="page-title">Client Login Page</h1>
+    <div class="form-container">
+
+        {% if msg %}
+            <p style="color: red;">{{ msg }}</p>
+        {% endif %}
+
+      <form method="POST" action="{{ url_for('client.login') }}">
+     <div class="input-group">
+                <input type="email" name="email" required placeholder=" ">
+                <label>Email</label>
+            </div>
+            <div class="input-group password-group">
+                <input type="password" name="password" id="password" required placeholder=" ">
+                <label>Password</label>
+                <i class="fa-solid fa-eye toggle-password" onclick="togglePassword('password', this)"></i>
+            </div>
+            <button type="submit">Login</button>
+        </form>
+        <p class="signup-link">Not registered? <a href="{{ url_for('client.signup') }}">Sign up here</a></p>
+    </div>
+
+    <script>
+    function togglePassword(fieldId, iconElement) {
+        const field = document.getElementById(fieldId);
+        if (field.type === "password") {
+            field.type = "text";
+            iconElement.classList.remove("fa-eye");
+            iconElement.classList.add("fa-eye-slash");
+        } else {
+            field.type = "password";
+            iconElement.classList.remove("fa-eye-slash");
+            iconElement.classList.add("fa-eye");
+        }
+    }
+    </script>
+</body>
+</html>

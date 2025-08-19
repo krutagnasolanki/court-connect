@@ -183,7 +183,7 @@
     <form id="uploadForm" action="/upload_profile_image" method="POST" enctype="multipart/form-data">
       <label for="profile-upload" class="profile-circle">
         {% if client.image %}
-        <img src="{{ url_for('static', filename='client/uploads/' + client.image) }}">
+        <img src="{{ url_for('client.static', filename='client/uploads/' + client.image) }}">
 
         {% else %}
           <i class="fas fa-user"></i>
@@ -204,7 +204,7 @@
       <li><i class="fas fa-phone"></i> {{ client.phone }}</li>
     </ul>
 
-    <a href="/logout" class="logout-btn">Logout</a>
+    <a href="{{ url_for('client.logout') }}" class="logout-btn">Logout</a>
   </div>
 
   <!-- Right: Edit Profile Form -->
@@ -268,7 +268,7 @@
       </div>
 
       <button type="submit">Save Changes</button>
-      <a href="{{ url_for('client_dashboard') }}" class="back-link">← Back to Dashboard</a>
+      <a href="{{ url_for('client.client_dashboard') }}" class="back-link">← Back to Dashboard</a>
     </form>
   </div>
 </div>

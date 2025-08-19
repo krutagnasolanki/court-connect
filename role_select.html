@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Select Role</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0c1e31; /* dark blue */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .overlay {
+            background: rgba(1, 18, 36, 0.7); /* transparent blue */
+            padding: 60px 80px;
+            border-radius: 25px;
+            display: flex;
+            gap: 40px;
+        }
+
+        .role-card {
+            width: 200px;
+            height: 200px;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: #0d1b2a;
+            background: #f8a557; /* golden background */
+            box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+            transition: transform 0.4s, box-shadow 0.4s, background 0.4s;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .role-card i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #0d1b2a;
+        }
+
+        .role-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+            background: #daaf88; /* darker golden on hover */
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <a href="/admin/login" class="role-card">
+            <i class="fas fa-user-shield"></i>
+            Admin
+        </a>
+        <a href="/client/login" class="role-card">
+            <i class="fas fa-user"></i>
+            Client
+        </a>
+        <a href="/lawyer/login" class="role-card">
+            <i class="fas fa-gavel"></i>
+            Lawyer
+        </a>
+    </div>
+</body>
+</html>

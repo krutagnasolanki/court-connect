@@ -49,6 +49,13 @@
   border-radius: 50%;
   object-fit: cover;
 }
+td {
+  max-width: 300px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 
   </style>
 </head>
@@ -61,7 +68,7 @@
 
     <!-- Left Column: Name + Logout vertically -->
     <div class="d-flex flex-column justify-content-between align-items-start h-100" style="min-height: 120px;">
-     <a class="btn btn-sm text-white px-2" href="{{ url_for('logout') }}" style="border: none; background: none;">
+     <a class="btn btn-sm text-white px-2" href="{{ url_for('client.logout') }}" style="border: none; background: none;">
     <i class="bi bi-box-arrow-right"></i> Logout
   </a>
      <span class="text-white fw-bold ps-3" style="font-size: 25px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -74,26 +81,21 @@
     <div class="collapse navbar-collapse justify-content-end">
       <ul class="navbar-nav d-flex flex-row align-items-center mb-2 mb-lg-0">
         <li class="nav-item me-3">
-          <a class="nav-link" href="{{ url_for('index') }}">HOME</a>
+          <a class="nav-link" href="{{ url_for('client.index') }}">HOME</a>
         </li>
         <li class="nav-item me-3">
-          <a class="nav-link" href="{{ url_for('client_dashboard') }}">Dashboard</a>
+          <a class="nav-link" href="{{ url_for('client.client_dashboard') }}">Dashboard</a>
         </li>
         <li class="nav-item me-3">
           <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#addCaseModal">+ Add Case</a>
       </li>
 
-        <li class="nav-item me-3">
-          <a class="nav-link" href="#">Cases</a>
-        </li>
-        <li class="nav-item me-4">
-          <a class="nav-link" href="#">Reservations</a>
-        </li>
+      
         <li class="nav-item top-icons">
           <i class="bi bi-search"></i>
         </li>
         <li class="nav-item top-icons">
-          <a href="{{ url_for('edit_profile') }}">
+          <a href="{{ url_for('client.edit_profile') }}">
             {% if client.image %}
               <img src="{{ url_for('static', filename='client/uploads/' + client.image) }}" class="profile-pic ms-3" alt="Profile"
                    onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<i class=\'bi bi-person-circle ms-3\' style=\'font-size: 30px; color: white;\'></i>');">
@@ -115,11 +117,11 @@
   <div class="row g-4 mb-4">
     <div class="col-md-3">
       <div class="card stat-card text-white bg-success">
-        <div class="card-body">
-          <h5>Checked In</h5>
-          <h3>12</h3>
-        </div>
-      </div>
+      <div class="card-body">
+      <h5>Total_cases</h5>
+      <h3>{{ total_cases }}</h3>  <!-- Use dynamic count here -->
+    </div>
+</div>
     </div>
     <div class="col-md-3">
       <div class="card stat-card text-white bg-dark">
@@ -148,45 +150,35 @@
   </div>
 
   <!-- Table + Chart -->
-  <div class="row g-4">
-    <div class="col-md-8">
-      <div class="card">
-        <div class="card-header bg-white">
-          Recent Cases
-        </div>
-        <div class="card-body">
-          <table class="table table-hover">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Title</th>
-                <th>Date</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {% for case in cases %}
-              <tr>
-                <td>#{{ case.id }}</td>
-                <td>{{ case.title }}</td>
-                <td>{{ case.court_date }}</td>
-                <td><span class="badge bg-secondary">{{ case.status }}</span></td>
-              </tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th>No.</th>
+      <th>Client ID</th>
+      <th>Title</th>
+      <th>Date</th>
+      <th>Status</th>
+      <th>Description</th>
+      <th>specialization</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for case in cases %}
+    <tr>
+      <td>{{ case.id }}</td>
+      <td>{{ case.client_id }}</td>
+      <td>{{ case.case_title }}</td>
+      <td>{{ case.court_date }}</td>
+      <td><span class="badge bg-secondary">{{ case.status }}</span></td>
+      <td style="max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+        {{ case.description }}
+      </td>
+      <td>{{ case.specialization }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+ </table>
 
-    <div class="col-md-4">
-      <div class="card">
-        <div class="card-header bg-white">Case Type Overview</div>
-        <div class="card-body">
-          <canvas id="caseChart" height="250"></canvas>
-        </div>
-      </div>
-    </div>
   </div>
 </div>
 
@@ -205,7 +197,7 @@
 </script><div class="modal fade" id="addCaseModal" tabindex="-1" aria-labelledby="addCaseModalLabel" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
-      <form action="{{ url_for('add_case') }}" method="POST">
+      <form action="{{ url_for('client.add_case') }}" method="POST">
         <div class="modal-header">
           <h5 class="modal-title" id="addCaseModalLabel">Add New Case</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -222,6 +214,14 @@
             <textarea class="form-control" id="description" name="description" rows="4" required></textarea>
           </div>
         </div>
+         <label>Specialization</label>
+      <select name="specialization" required>
+        <option value="" disabled selected>Select specialization</option>
+        <option value="Criminal">Criminal</option>
+        <option value="Civil">Civil</option>
+        <option value="Family">Family</option>
+        <option value="Corporate">Corporate</option>
+      </select>
 
         <div class="modal-footer">
           <button type="submit" class="btn btn-primary">Submit</button>
